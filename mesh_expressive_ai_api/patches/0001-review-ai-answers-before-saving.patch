@@ -1,7 +1,7 @@
 diff --git a/app/src/main/java/ru/mesh/expressive/feature/cdz/CdzNativeScreen.kt b/app/src/main/java/ru/mesh/expressive/feature/cdz/CdzNativeScreen.kt
 --- a/app/src/main/java/ru/mesh/expressive/feature/cdz/CdzNativeScreen.kt
 +++ b/app/src/main/java/ru/mesh/expressive/feature/cdz/CdzNativeScreen.kt
-@@ -167,9 +167,8 @@ fun CdzNativeScreen(
+@@ -166,10 +166,9 @@ fun CdzNativeScreen(
                  }
                  val answer = aiResult.getOrThrow()
                  aiScriptText = answer
