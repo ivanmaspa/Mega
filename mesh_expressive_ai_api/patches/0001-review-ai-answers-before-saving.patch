@@ -1,0 +1,19 @@
+diff --git a/app/src/main/java/ru/mesh/expressive/feature/cdz/CdzNativeScreen.kt b/app/src/main/java/ru/mesh/expressive/feature/cdz/CdzNativeScreen.kt
+index 0000000..0000000 100644
+--- a/app/src/main/java/ru/mesh/expressive/feature/cdz/CdzNativeScreen.kt
++++ b/app/src/main/java/ru/mesh/expressive/feature/cdz/CdzNativeScreen.kt
+@@ -167,9 +167,8 @@ fun CdzNativeScreen(
+                 }
+                 val answer = aiResult.getOrThrow()
+                 aiScriptText = answer
+-                val report = viewModel.applyAndSaveAiScriptAnswers(answer)
+-                aiReport = report
++                aiReport = null
+                 aiSheetVisible = true
+-                val message = report.fatalError
+-                    ?: "ИИ сохранил ${report.savedCount} из ${report.totalAttempted}"
+-                snackbar.showSnackbar(message)
++                snackbar.showSnackbar(
++                    "ИИ подготовил ответы. Проверьте их и нажмите «Применить» для сохранения."
++                )
+             } finally {
