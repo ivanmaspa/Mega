@@ -1,0 +1,61 @@
+openapi: 3.1.0
+info:
+  title: MOSREG Homework Connector
+  version: 0.1.0
+  description: Read-only API for listing and viewing the signed-in student's homework.
+servers:
+  - url: https://YOUR-DEPLOYED-HOST
+paths:
+  /health:
+    get:
+      operationId: connectorHealth
+      summary: Check connector availability
+      responses:
+        "200":
+          description: Connector is running
+  /homeworks:
+    get:
+      operationId: listHomeworks
+      summary: List homework
+      parameters:
+        - in: query
+          name: status
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        "200":
+          description: Homework data returned by the configured school API
+          content:
+            application/json:
+              schema: {}
+        "502":
+          description: Upstream school API error
+  /homeworks/{homework_id}:
+    get:
+      operationId: getHomework
+      summary: Get one homework item
+      parameters:
+        - in: path
+          name: homework_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Homework item
+          content:
+            application/json:
+              schema: {}
+        "404":
+          description: Homework item not found
+        "502":
+          description: Upstream school API error
